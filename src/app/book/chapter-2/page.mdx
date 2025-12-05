@@ -1,0 +1,99 @@
+
+import { Callout } from 'nextra/components'
+
+# Chapter 2: Robot Perception & Sensors
+
+## Topic 1: Sensor Technologies (Vision, Lidar, Proprioception)
+
+### Introduction
+
+Robot perception is the ability of a robotic system to interpret and understand its surrounding environment through the use of various sensors. Just as humans rely on sight, hearing, and touch, robots employ a range of sensor technologies to gather data, build internal representations of the world, and make informed decisions. This section will delve into the fundamental sensor technologies crucial for physical AI, including vision systems, LiDAR, and proprioceptive sensors.
+
+### Learning Objectives
+
+After completing this section, students should be able to:
+- Identify and describe the common types of sensors used in robotics.
+- Explain the operating principles of vision sensors (cameras), LiDAR, and proprioceptive sensors.
+- Understand the strengths and limitations of each sensor type.
+- Discuss the role of each sensor in enabling robot perception.
+
+### Core Concepts
+
+**1. Vision Sensors (Cameras)**:
+-   **Principle**: Capture light to form images, providing rich visual information about color, texture, and shape.
+-   **Types**: Monocular (single camera), Stereo (two cameras for depth perception), RGB-D (color + depth, e.g., Intel RealSense, Azure Kinect).
+-   **Applications**: Object recognition, pose estimation, visual servoing, SLAM (Simultaneous Localization and Mapping).
+-   **Limitations**: Sensitive to lighting conditions, computationally intensive, depth estimation challenges for monocular.
+
+**2. LiDAR (Light Detection and Ranging)**:
+-   **Principle**: Emits laser pulses and measures the time it takes for the light to return, calculating distance to objects.
+-   **Types**: 2D (sweeping line), 3D (spinning for point clouds).
+-   **Applications**: Environment mapping, obstacle detection and avoidance, localization.
+-   **Limitations**: Can be affected by adverse weather (rain, fog), typically more expensive than cameras, less texture information.
+
+**3. Proprioceptive Sensors**:
+-   **Principle**: Measure the internal state of the robot itself, such as joint angles, motor speeds, forces, and accelerations.
+-   **Types**: Encoders (joint position/velocity), IMUs (Inertial Measurement Units for orientation/acceleration), Force/Torque sensors (contact forces).
+-   **Applications**: Robot control, balance, manipulation, interaction force estimation.
+-   **Limitations**: Provide internal state, not direct environmental information.
+
+### Diagrams
+
+```mermaid
+graph TD
+    A[Robot] --> B(Vision Sensor)
+    A --> C(LiDAR)
+    A --> D(Proprioceptive Sensor)
+    B -- Visual Data --> E{Perception System}
+    C -- Distance Data --> E
+    D -- Internal State Data --> E
+    E --> F[Environment Model]
+    E --> G[Robot Control]
+```
+**Figure 2.1**: Overview of Sensor Data Flow in a Robotic System.
+
+### Examples
+
+1.  **Autonomous Drone**: Uses a monocular camera for visual odometry and object tracking, an IMU for stable flight control and orientation, and a small LiDAR for altitude holding and obstacle avoidance.
+2.  **Humanoid Robot Walking**: Relies heavily on joint encoders (proprioception) to know its leg and arm positions, IMUs for maintaining balance, and stereo cameras to perceive the terrain and avoid tripping hazards.
+
+### Basic Math
+
+**LIDAR Distance Calculation**: The distance \( d \) to an object can be calculated using the speed of light \( c \) and the time of flight \( \Delta t \) of a laser pulse:
+
+$$ d = \frac{c \cdot \Delta t}{2} $$
+
+Where the factor of 2 accounts for the light traveling to the object and back.
+
+### One Lab Module: Sensor Data Visualization in ROS
+
+**Objective**: To acquire and visualize data from simulated camera, LiDAR, and IMU sensors using ROS and RViz.
+
+**Setup**:
+1.  Ensure ROS and Gazebo are installed (as in Chapter 1 lab).
+2.  Use the `robot_state_publisher` and `joint_state_publisher` to publish the robot's internal state.
+3.  Launch a Gazebo simulation with a robot model that includes camera, LiDAR, and IMU sensors.
+
+**Task**:
+1.  Open RViz (ROS Visualization tool).
+2.  Configure RViz to display topics from the simulated camera (e.g., `Image` and `CameraInfo`), LiDAR (e.g., `LaserScan` or `PointCloud2`), and IMU (e.g., `Imu`).
+3.  Manipulate the robot in Gazebo (e.g., move it, place objects in front of it) and observe how the sensor data changes in RViz.
+
+**Expected Outcome**: Real-time visualization of simulated sensor data, demonstrating how robots perceive their environment and internal state.
+
+### 8–12 Problem Set Questions
+
+1.  Compare and contrast monocular and stereo vision systems for depth perception. What are the advantages and disadvantages of each?
+2.  Explain why LiDAR is generally more robust to varying lighting conditions than a standard camera.
+3.  Describe a scenario where proprioceptive sensors would be absolutely critical for a robot's operation.
+4.  A robot needs to navigate a crowded room. What combination of sensors would you recommend for robust obstacle avoidance and localization, and why?
+5.  How can sensor noise and inaccuracies be mitigated in a robotic system?
+6.  If a LiDAR sensor has a maximum range of 20 meters and emits 10,000 pulses per second, what is the maximum frequency at which it can accurately measure distances for objects at its maximum range?
+7.  Discuss the ethical considerations related to the use of advanced vision systems in public-facing robots.
+8.  How does the concept of \"sensor fusion\" relate to overcoming the limitations of individual sensor types?
+
+### Instructor Notes
+
+- **Key Discussion Points**: Focus on the complementary nature of different sensors and the need for sensor fusion. Discuss how sensor selection depends heavily on the robot's application and environment. Introduce concepts of sensor calibration.
+- **Lab Module Guidance**: Provide guidance on common RViz display types for each sensor. Encourage students to experiment with different sensor parameters in the URDF if time permits. Discuss the importance of coordinate frames in ROS.
+- **Problem Set Solutions**: Emphasize qualitative understanding of sensor trade-offs. For the LiDAR frequency question, guide students to consider the time it takes for a single pulse to return at maximum range.

@@ -1,0 +1,89 @@
+
+import { Callout } from 'nextra/components'
+
+# Chapter 1: Introduction to Physical AI
+
+## Topic 1: Overview of AI in Robotics
+
+### Introduction
+
+This chapter introduces the fascinating and rapidly evolving field of Physical AI, focusing on its application in robotics. We will explore how artificial intelligence principles are integrated into robotic systems to enable them to perceive, reason, and act in the physical world. From industrial automation to advanced humanoid robots, the synergy between AI and robotics is transforming various sectors and pushing the boundaries of what machines can achieve.
+
+### Learning Objectives
+
+After completing this section, students should be able to:
+- Define Physical AI and its distinction from traditional AI.
+- Understand the fundamental components of an AI-powered robotic system.
+- Identify key applications of AI in modern robotics.
+- Discuss the benefits and challenges of integrating AI into physical systems.
+
+### Core Concepts
+
+Physical AI refers to the branch of artificial intelligence that deals with embodied intelligence, where AI systems interact with the physical world through sensors and actuators. Unlike purely software-based AI, Physical AI agents operate in dynamic, uncertain environments, requiring robust perception, decision-making, and control capabilities.
+
+Key components of Physical AI in robotics include:
+- **Perception**: Utilizing sensors (cameras, LiDAR, tactile sensors) to gather information about the environment.
+- **Cognition**: Processing sensory data, understanding the environment, planning actions, and making decisions.
+- **Action**: Executing physical movements through actuators (motors, grippers) to interact with the world.
+- **Learning**: Adapting and improving performance over time through experience, often using techniques like reinforcement learning or imitation learning.
+
+### Diagrams
+
+Here's a conceptual diagram illustrating the interaction loop in a Physical AI system:
+
+```mermaid
+graph TD
+    A[Environment] --> B{Perception}
+    B --> C{Cognition}
+    C --> D{Action}
+    D --> A
+    C -- Feedback --> B
+```
+**Figure 1.1**: The Perception-Cognition-Action Loop in Physical AI.
+
+### Examples
+
+1.  **Autonomous Navigation**: A robotic vacuum cleaner uses LiDAR and cameras (Perception) to map its environment and detect obstacles. Its AI (Cognition) plans an optimal cleaning path and avoids collisions. Motors and wheels (Action) execute the movements.
+2.  **Robotic Arm for Assembly**: In a factory, a robotic arm with a vision system (Perception) identifies components. Its AI (Cognition) determines the correct sequence and precise movements to assemble a product. Actuators (Action) manipulate the components.
+
+### Basic Math
+
+At a high level, the state of a robot in an environment can be represented by a vector \( s \). An AI agent aims to find an optimal policy \( \pi \) that maps states to actions \( a \) to maximize a reward function \( R(s, a) \).
+
+$$ a = \pi(s) $$
+
+The dynamics of the environment can be modeled as a transition function \( T(s, a, s') \) representing the probability of transitioning to state \( s' \) from state \( s \) after taking action \( a \).
+
+### One Lab Module: Simple Robot Simulation with ROS and Gazebo
+
+**Objective**: To simulate a basic mobile robot in a Gazebo environment and control its movement using ROS (Robot Operating System).
+
+**Setup**:
+1.  Install ROS (Noetic or Foxy recommended) and Gazebo.
+2.  Create a new ROS package for your robot.
+3.  Define a simple differential drive robot in URDF (Unified Robot Description Format).
+4.  Launch Gazebo with your robot model.
+
+**Task**:
+1.  Write a ROS Python node that publishes twist commands (linear and angular velocities) to the robot's command topic.
+2.  Implement basic forward and circular motion for the robot.
+3.  Observe the robot's movement in the Gazebo simulator.
+
+**Expected Outcome**: A mobile robot moving autonomously or semi-autonomously in a simulated environment based on your ROS commands.
+
+### 8–12 Problem Set Questions
+
+1.  Differentiate between traditional AI and Physical AI, providing examples for each.
+2.  Describe the three main components of the Perception-Cognition-Action loop in a robotic system.
+3.  How do sensor limitations impact the performance of a Physical AI system?
+4.  In the context of autonomous driving, provide an example for each stage of the Perception-Cognition-Action loop.
+5.  Explain how a robot might learn to improve its grasping ability over time.
+6.  Consider a simple robot navigating a maze. What kind of sensory information would be most crucial for its navigation, and why?
+7.  If a robot's policy \( \pi(s) \) is deterministic, what does this imply about its decision-making process?
+8.  Propose a hypothetical application of Physical AI that is not currently widespread, and describe its potential impact.
+
+### Instructor Notes
+
+- **Key Discussion Points**: Emphasize the multidisciplinary nature of Physical AI, integrating computer science, electrical engineering, and mechanical engineering. Discuss ethical implications and societal impact of advanced robotics.
+- **Lab Module Guidance**: Ensure students have basic ROS knowledge. Provide starter code for URDF and a simple publisher node. Encourage experimentation with different velocity commands.
+- **Problem Set Solutions**: Solutions should focus on conceptual understanding and logical reasoning rather than precise numerical answers for most questions. For the learning question, encourage creative thinking about different learning paradigms (e.g., reinforcement learning from trials, imitation learning from human demonstrations).
